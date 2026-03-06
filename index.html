@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="google-site-verification" content="VOVRPFiken2vxeLgWU6Ke1iD23Zo5TCINMq3-OV-AnE" />
+    <title>أسرة الدفعة 21 | جامعة سنار</title>
+    <meta name="description" content="الموقع الرسمي لأسرة الدفعة 21 - كلية علوم الحاسوب وتقانة المعلومات - جامعة سنار">
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-blue: #0f172a;
+            --glass: rgba(255, 255, 255, 0.1);
+            --shadow-3d: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            background: #f1f5f9;
+            color: var(--dark-blue);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- زر الواتساب العائم --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: var(--shadow-3d);
+            z-index: 1000;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1) rotate(15deg); }
+
+        /* --- الهيدر (المقدمة المتحركة) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('1000191596.jpg') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            perspective: 1000px;
+        }
+
+        .hero h3 { font-weight: 400; animation: fadeInDown 1s ease; }
+        .hero h2 { font-size: 2rem; margin: 10px 0; color: var(--gold); }
+        .hero h1 { 
+            font-size: clamp(2.5rem, 8vw, 5rem); 
+            font-weight: 900; 
+            text-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+            animation: zoomIn 1.5s ease;
+        }
+
+        /* --- التنقل --- */
+        nav {
+            background: white;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+        nav a { text-decoration: none; color: var(--dark-blue); font-weight: 700; transition: 0.3s; padding: 5px 10px; border-radius: 8px; }
+        nav a:hover { background: var(--gold); color: white; transform: translateY(-3px); }
+
+        /* --- الأقسام --- */
+        section { padding: 80px 10%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; position: relative; }
+        .section-title::after { content: ''; width: 80px; height: 5px; background: var(--gold); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        /* --- كروت 3D --- */
+        .card-3d {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            height: 100%;
+        }
+        .card-3d:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: var(--shadow-3d);
+        }
+
+        .quran-box {
+            background: #fffdf5;
+            border-right: 10px solid var(--gold);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            box-shadow: 5px 5px 0px rgba(212, 175, 55, 0.1);
+        }
+
+        /* --- شبكة الأهداف والإنجازات --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        /* --- قسم الصندوق (تصميم زجاجي) --- */
+        #fund {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            border-radius: 50px;
+            margin: 40px 5%;
+        }
+
+        /* --- الجدول --- */
+        .table-wrapper { overflow-x: auto; background: white; border-radius: 20px; box-shadow: var(--shadow-3d); }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: var(--dark-blue); color: white; padding: 20px; text-align: right; }
+        td { padding: 15px 20px; border-bottom: 1px solid #f1f5f9; }
+        .dept-title { background: #f8fafc; font-weight: 900; color: var(--gold); }
+
+        /* --- الأزرار --- */
+        .btn-gold {
+            background: var(--gold);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+            transition: 0.3s;
+        }
+        .btn-gold:hover { transform: scale(1.05); background: #b8952d; }
+
+        /* --- توقيع عبدو --- */
+        .signature {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* --- نافذة التبرع --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            text-align: center;
+        }
+        .close-modal { position: absolute; top: 20px; left: 20px; font-size: 2rem; cursor: pointer; }
+
+        /* --- التحريكات --- */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        @media (max-width: 768px) { section { padding: 40px 5%; } .hero h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/249128546149" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header class="hero" id="home">
+        <h3>بسم الله الرحمن الرحيم</h3>
+        <h2>جامعة سنار</h2>
+        <p style="font-size: 1.5rem; opacity: 0.9;">كلية علوم الحاسوب و تقانة المعلومات</p>
+        <h1>أسرة الدفعة 21</h1>
+        <div style="margin-top: 20px;" class="btn-gold">ترحب بكم</div>
+    </header>
+
+    <nav>
+        <a href="#intro">المقدمة</a>
+        <a href="#goals">الأهداف</a>
+        <a href="#achievements">الإنجازات</a>
+        <a href="#fund">الصندوق</a>
+        <a href="#members">الأعضاء</a>
+    </nav>
+
+    <section id="intro">
+        <h2 class="section-title">مقدمة عن الأسرة</h2>
+        <div class="card-3d">
+            <p style="font-weight: bold; text-align: center; color: var(--gold);">مصدر الفكرة قول الله تعالى:</p>
+            <div class="quran-box">﴿إِن تُبْدُوا الصَّدَقَاتِ فَنِعِمَّا هِيَ وَإِن تُخْفُوهَا وَتُؤْتُوهَا الْفُقَرَاءَ فَهُوَ خَيْرٌ لَّكُمْ﴾</div>
+            <div class="quran-box">﴿يَمْحَقُ اللَّهُ الرِّبَا وَيُرْبِي الصَّدَقَاتِ﴾</div>
+            <div class="quran-box">﴿إِنَّ الْمُصَّدِّقِينَ وَالْمُصَّدِّقَاتِ وَأَقْرَضُوا اللَّهَ قَرْضًا حَسَنًا يُضَاعَفُ لَهُمْ﴾</div>
+            <div class="quran-box">﴿خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا﴾</div>
+            <div class="quran-box">﴿وَمَا أَنفَقْتُم مِّن شَيْءٍ فَهُوَ يُخْلِفُهُ وَهُوَ خَيْرُ الرَّازِقِينَ﴾</div>
+        </div>
+    </section>
+
+    <section id="goals" style="background: white;">
+        <h2 class="section-title">أهدافنا</h2>
+        <div class="grid">
+            <div class="card-3d text-center">
+                <i class="fas fa-hand-holding-heart fa-3x" style="color:var(--gold)"></i>
+                <h3>التكافل المادي</h3>
+                <p>المساهمة في تسديد الرسوم الدراسية عند الحوجة ودعم الطلاب مرضياً.</p>
+            </div>
+            <div class="card-3d text-center">
+                <i class="fas fa-university fa-3x" style="color:var(--gold)"></i>
+                <h3>النشاط الجامعي</h3>
+                <p>المساهمة في إقامة الفعاليات والأنشطة الثقافية والأكاديمية داخل الكلية.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <h2 class="section-title">إنجازات الأسرة</h2>
+        <div class="grid">
+            <div class="card-3d">1. سداد رسوم دراسية لعديد من الزملاء.</div>
+            <div class="card-3d">2. المساهمة في نظافة الكلية.</div>
+            <div class="card-3d">3. شراء فرش للمصلى واستراحة البنات.</div>
+            <div class="card-3d">4. توفير الرعاية في الحالات المرضية.</div>
+            <div class="card-3d">5. مبادرة إعمار الكلية.</div>
+        </div>
+    </section>
+
+    <section id="fund">
+        <h2 class="section-title" style="color: white;">مبادرة الصندوق التكافلي</h2>
+        <div style="text-align: center; max-width: 800px; margin: auto;">
+            <p style="font-size: 1.4rem; line-height: 2;">
+                هو الركيزة الأساسية التي تعتمد عليها الأسرة لمواجهة التحديات المادية للزملاء، حيث نجمع المساهمات أسبوعياً لتعزيز روح التعاون.
+            </p>
+            <button class="btn-gold" style="margin-top: 30px;" onclick="openModal()">تبرع الآن للصندوق <i class="fas fa-donate"></i></button>
+        </div>
+    </section>
+
+    <section id="members">
+        <h2 class="section-title">الأعضاء والمسؤولين</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>المنصب</th><th>الاسم</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>الرئيس</td><td>انتصار صالح</td></tr>
+                    <tr><td>نائب الرئيس</td><td>محمد علي</td></tr>
+                    <tr class="dept-title"><td colspan="2">الإدارة المالية</td></tr>
+                    <tr><td>فريق المالية</td><td>عباس احمد، عبد السلام عبود، ابرار أبو دجانه، ايلاف النعيم</td></tr>
+                    <tr class="dept-title"><td colspan="2">المكتب الثقافي</td></tr>
+                    <tr><td>فريق الثقافة</td><td>لاصف الزبير، محمد مسلم، ماجدة صديق</td></tr>
+                    <tr class="dept-title"><td colspan="2">إعلام الأسرة</td></tr>
+                    <tr><td>اللجنة الإعلامية</td><td>سحر موسى، عمار جمعة</td></tr>
+                    <tr class="dept-title"><td colspan="2">مسؤولي الأقسام</td></tr>
+                    <tr><td>قسم تقانة</td><td>يوسف صديق، زهراء خلف الله</td></tr>
+                    <tr><td>قسم شبكات</td><td>عبد السلام عبود، فاطمة عبد الله</td></tr>
+                    <tr><td>قسم علوم</td><td>محمد عادل، ملاذ احمد</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer style="background: var(--dark-blue); color: white; padding: 60px 10%; text-align: center;">
+        <p style="font-size: 1.2rem; line-height: 1.8; color: var(--gold);">
+            (..... وَمَا تُقَدِّمُوا۟ لِأَنفُسِكُم مِّنْ خَيْرٍ تَجِدُوهُ عِندَ ٱللَّهِ هُوَ خَيْرًا وَأَعْظَمَ أَجْرًا وَٱسْتَغْفِرُوا۟ ٱللَّهَ إِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌۢ) 🤍
+        </p>
+        
+        <div style="margin: 30px 0;">
+            <a href="#" style="color:white; font-size: 2rem; margin: 0 15px;"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color:white; font-size: 2rem; margin: 0 15px;"><i class="fab fa-youtube"></i></a>
+            <a href="#" style="color:white; font-size: 2rem; margin: 0 15px;"><i class="fab fa-google"></i></a>
+        </div>
+        
+        <p>© 2026 أسرة الدفعة 21 - جامعة سنار</p>
+        
+        <div class="signature">التصميم بواسطة: عبدو ✨</div>
+    </footer>
+
+    <div id="donateModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 style="color: var(--dark-blue);">أرقام الحسابات للتبرع 🤍</h2>
+            <div style="text-align: right; margin-top: 20px;">
+                <p><strong>بنكك:</strong> 9152483 (عباس أحمد الشريف)</p>
+                <p><strong>أوكاش:</strong> 1221216 (عبد السلام عبود)</p>
+                <p><strong>ماي كاشي:</strong> 401076174 (عبد السلام عبود)</p>
+                <hr>
+                <p><strong>الإشعارات:</strong> 0128546149</p>
+                <p><strong>رصيد زين:</strong> 0905738452</p>
+                <p><strong>رصيد سوداني:</strong> 0128546149</p>
+            </div>
+            <button class="btn-gold" style="width: 100%; margin-top: 20px;" onclick="closeModal()">تم</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal() { document.getElementById('donateModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('donateModal').style.display = 'none'; }
+        
+        // إغلاق المودال عند الضغط خارجه
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('donateModal')) closeModal();
+        }
+    </script>
+</body>
+</html>
